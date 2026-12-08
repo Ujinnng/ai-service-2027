@@ -25,7 +25,7 @@ class SuggestionRequest(BaseModel):
 
 class TodoCreate(BaseModel):
     title: str = Field(min_length=1)
-    category: str | None = None   # 사용자가 확정한 카테고리 (없으면 "미분류")
+    category: str | None = None   # 사용자가 확정한 카테고리 (비우면 모델이 채우고, 실패하면 "미분류")
 
 
 @app.post("/todos/category-suggestion")
@@ -41,12 +41,18 @@ def suggest_category(req: SuggestionRequest, user: str = Depends(get_current_use
 
 @app.post("/todos", status_code=201)
 def create_todo(todo: TodoCreate, user: str = Depends(get_current_user)):
-    """사용자가 확정한 카테고리로 저장합니다. 모델을 부르지 않으므로 모델이 고장 나도 저장은 됩니다."""
+    """할 일을 저장합니다. 카테고리를 비워 보내면 모델에게 물어보고, 모델이 실패하면 "미분류"로 저장합니다."""
+    category = todo.category
+    if not category:
+        try:
+            category = classifier.predict_category(todo.title)
+        except Exception:
+            category = "미분류"   # 모델이 고장 나도 저장은 된다
     item = {
         "id": len(TODOS) + 1,
         "owner": user,
         "title": todo.title,
-        "category": todo.category or "미분류",
+        "category": category,
     }
     TODOS.append(item)
     return item

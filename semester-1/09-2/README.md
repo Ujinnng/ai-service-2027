@@ -6,6 +6,7 @@
 | --- | --- |
 | `classifier.py` | 모델 호출을 한 곳에 모은 모듈 (predict_category 하나만 노출) |
 | `main.py` | 추천(제안) API와 저장 API를 분리한 투두리스트 예제 |
+| `conftest.py` | 테스트에서 쓰는 `client`, `alice` fixture |
 | `test_main.py` | 가짜 모델(monkeypatch)로 서비스 동작 테스트 |
 | `requirements.txt` | 09-2 예제 의존성 |
 
