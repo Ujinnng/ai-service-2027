@@ -11,6 +11,7 @@ TODO 를 채워 완성하세요. 제출은 노트북(.ipynb)으로 해도 됩니
 """
 import base64
 import mimetypes
+import os
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -19,8 +20,12 @@ from langchain_openai import ChatOpenAI
 
 load_dotenv()
 
+# .env의 LLM_MODEL에 적어 둔 모델 ID 읽기
+MODEL_NAME = os.environ["LLM_MODEL"]
+
+# 일부 최신 추론(reasoning) 모델은 temperature를 받지 않아요. 그 오류가 나면 temperature=0 을 지우세요.
 llm = ChatOpenAI(
-    model="사용할-OpenAI-모델-ID",
+    model=MODEL_NAME,
     temperature=0
 )
 
