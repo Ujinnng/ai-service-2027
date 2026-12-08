@@ -1,21 +1,24 @@
 {
   "permissions": {
     "allow": [
-      "Bash(python -m pytest:*)",
+      "Bash(docker compose run --rm app python -m pytest:*)",
       "Bash(git status:*)",
       "Bash(git diff:*)"
     ],
     "deny": [
       "Read(./.env)",
+      "Read(./.env.*)",
       "Bash(git push:*)"
     ]
   },
   "hooks": {
-    "PostToolUse": [
+    "Stop": [
       {
-        "matcher": "Edit|Write",
         "hooks": [
-          { "type": "command", "command": "python -m pytest -q" }
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/run-tests.sh"
+          }
         ]
       }
     ]
