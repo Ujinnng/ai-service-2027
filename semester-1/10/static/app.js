@@ -28,7 +28,11 @@ document.getElementById("todo-form").addEventListener("submit", async (e) => {
 });
 
 function showError(body) {
-  document.getElementById("error").textContent = body.detail ?? "문제가 발생했습니다.";
+  let message = body.detail ?? "문제가 발생했습니다.";
+  if (Array.isArray(body.detail)) {                     // 422 검증 오류는 detail이 배열이에요
+    message = body.detail.map((d) => d.msg).join(", ");
+  }
+  document.getElementById("error").textContent = message;
 }
 
 async function login(username, password) {
@@ -39,12 +43,20 @@ async function login(username, password) {
   if (!res.ok) { showError(await res.json()); return; }
   const data = await res.json();
   sessionStorage.setItem("token", data.access_token);    // 토큰 보관
+  document.getElementById("error").textContent = "";
   loadTodos();
 }
+
+document.getElementById("login-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const username = document.getElementById("username").value;
+  const password = document.getElementById("password").value;
+  login(username, password);                              // 로그인 버튼을 누르면 login() 호출
+});
 
 function authHeader() {
   const token = sessionStorage.getItem("token");
   return token ? { Authorization: `Bearer ${token}` } : {};
 }
 
-loadTodos();
+if (sessionStorage.getItem("token")) loadTodos();         // 토큰이 있을 때만 목록 불러오기
