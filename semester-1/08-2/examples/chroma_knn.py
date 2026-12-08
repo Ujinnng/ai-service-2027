@@ -5,11 +5,13 @@ client = chromadb.Client()
 collection = client.get_or_create_collection(name="task_db")
 
 # 데이터를 파일에 남기려면 PersistentClient를 사용해요.
-# client = chromadb.PersistentClient(path="./my_ai_db_tasks")
-# collection = client.get_or_create_collection(name="db_tasks")
+# 아래 검색은 이 파일에서 데이터를 넣는 collection을 쓰므로, 덮어쓰지 않도록 다른 이름을 써요.
+# persistent_client = chromadb.PersistentClient(path="./my_ai_db_tasks")
+# persistent_collection = persistent_client.get_or_create_collection(name="db_tasks")
 
 # 코사인 거리를 쓰려면 컬렉션을 만들 때 지정합니다.
-# collection = client.get_or_create_collection(
+# 새 컬렉션이므로 다른 이름으로 받고, add()로 데이터를 다시 넣어야 해요.
+# cosine_collection = client.get_or_create_collection(
 #     name="task_db_cosine",
 #     metadata={"hnsw:space": "cosine"}
 # )
