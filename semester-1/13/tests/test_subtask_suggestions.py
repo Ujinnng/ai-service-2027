@@ -1,6 +1,7 @@
 # tests/test_subtask_suggestions.py
 # 가정: 기준 앱의 tests/conftest.py에 client, alice, bob 픽스처가 있다.
-import main
+# 추천 API는 app/main.py에 있으므로, 그 모듈이 가져온 ask_llm 이름을 가짜로 바꾼다.
+from app import main
 
 
 def _create_todo(client, headers, title="수행평가 발표 준비하기"):

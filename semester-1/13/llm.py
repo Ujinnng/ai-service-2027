@@ -1,18 +1,36 @@
 # llm.py
+# LLM을 부르는 코드는 이 파일에만 둡니다. (OpenAI 공식 Python SDK: pip install openai python-dotenv)
 import os
+import re
 
 from dotenv import load_dotenv
+from openai import OpenAI
 
 load_dotenv()
-API_KEY = os.getenv("LLM_API_KEY")
 
 
 def ask_llm(system: str, user: str) -> str:
     """LLM에게 요청을 보내고 응답 텍스트를 돌려준다."""
-    # 수업에서 사용하는 LLM API의 SDK로 이 함수 안만 작성하면 됨
-    # (모델 이름, API 키, temperature 등은 여기서만 설정)
-    # 예) messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
-    #     temperature는 낮게(예: 0~0.3) 두면 같은 입력에 비슷한 답을 받을 수 있어요.
-    if not API_KEY:
-        raise RuntimeError("LLM_API_KEY가 설정되지 않았습니다. .env 파일을 확인하세요.")
-    raise NotImplementedError("수업에서 사용하는 LLM SDK 호출 코드를 작성하세요.")
+    api_key = os.getenv("OPENAI_API_KEY")
+    model = os.getenv("LLM_MODEL")     # 모델 이름은 코드에 쓰지 않고 .env에서 읽어요
+    if not api_key:
+        raise RuntimeError("OPENAI_API_KEY가 설정되지 않았습니다. .env 파일을 확인하세요.")
+    if not model:
+        raise RuntimeError("LLM_MODEL이 설정되지 않았습니다. 선생님이 알려 준 모델 이름을 .env에 적으세요.")
+
+    client = OpenAI(api_key=api_key, timeout=30)   # 30초 안에 답이 없으면 오류
+    response = client.chat.completions.create(
+        model=model,
+        messages=[
+            {"role": "system", "content": system},
+            {"role": "user", "content": user},
+        ],
+    )
+    return response.choices[0].message.content or ""
+
+
+def strip_code_fence(text: str) -> str:
+    """LLM이 ```json ... ``` 처럼 코드 펜스로 감싸 답하면 펜스를 벗겨 JSON만 남긴다."""
+    text = text.strip()
+    match = re.fullmatch(r"```[a-zA-Z]*\s*(.*?)\s*```", text, re.DOTALL)
+    return match.group(1) if match else text

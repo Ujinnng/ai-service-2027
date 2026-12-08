@@ -4,9 +4,9 @@
 
 | 파일 | 설명 |
 | --- | --- |
-| `llm.py` | LLM 호출을 한 곳에 모은 모듈 (API 키는 .env에서) |
+| `llm.py` | LLM 호출을 한 곳에 모은 모듈 (OpenAI SDK, 키·모델 이름은 .env에서) |
 | `prompts/subtasks_v1.txt` | SYSTEM_PROMPT 예시 (할 일 쪼개기) |
-| `.env.example` | LLM API 키 항목 (값 비움) |
+| `.env.example` | `OPENAI_API_KEY`, `LLM_MODEL` 항목 (값 비움) |
 | `tests/test_subtask_suggestions.py` | 가짜 LLM으로 200/502/404 테스트 |
 
 ## 노션 페이지에 첨부된 자료 (`attachments/` 폴더)
