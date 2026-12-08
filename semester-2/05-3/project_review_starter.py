@@ -8,8 +8,9 @@
       → 종합 피드백 작성
     여러 프로젝트는 batch() 로 처리합니다.
 
-05-1에서 만든 .env(OPENAI_API_KEY, LANGSMITH_*)를 그대로 사용합니다.
+05-1에서 만든 .env(OPENAI_API_KEY, LLM_MODEL, LANGSMITH_*)를 그대로 사용합니다.
 """
+import os
 from operator import itemgetter
 
 from dotenv import load_dotenv
@@ -24,8 +25,10 @@ from langchain_openai import ChatOpenAI
 
 load_dotenv()
 
-MODEL_NAME = "사용할-OpenAI-모델-ID"
+# .env의 LLM_MODEL에 적어 둔 모델 ID 읽기
+MODEL_NAME = os.environ["LLM_MODEL"]
 
+# 일부 최신 추론(reasoning) 모델은 temperature를 받지 않아요. 그 오류가 나면 temperature=0 을 지우세요.
 model = ChatOpenAI(model=MODEL_NAME, temperature=0)
 parser = StrOutputParser()
 
