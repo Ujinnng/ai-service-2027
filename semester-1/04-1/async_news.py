@@ -15,7 +15,7 @@ async def fetch_news_async(source_name: str, delay: float):
 # [동기 전용] 외부 뉴스 호출 시뮬레이션
 def fetch_news_sync(source_name: str, delay: float):
     print(f" [Sync] {source_name} 수집 시작...")
-    time.sleep(delay)  # 서버 전체를 멈추게 함
+    time.sleep(delay)  # 이 요청만 멈춤 (def 엔드포인트는 스레드풀에서 실행됨)
     return f"{source_name} 데이터"
 
 
