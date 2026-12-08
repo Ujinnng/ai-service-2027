@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+sqlalchemy
+pydantic
+pymupdf4llm
+tiktoken
+sentence-transformers
+chromadb
+rank-bm25
+numpy
+google-genai
