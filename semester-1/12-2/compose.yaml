@@ -1,0 +1,27 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: todo
+    volumes:
+      - db-data:/var/lib/postgresql/data      # 컨테이너를 지워도 데이터 유지
+    healthcheck:                               # DB가 준비되었는지 확인
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d todo"]
+      interval: 5s
+      retries: 5
+
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://${DB_USER}:${DB_PASSWORD}@db:5432/todo
+      SECRET_KEY: ${SECRET_KEY}
+    depends_on:
+      db:
+        condition: service_healthy             # DB가 준비된 뒤에 앱 시작
+
+volumes:
+  db-data:
