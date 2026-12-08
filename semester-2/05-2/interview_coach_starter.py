@@ -1,8 +1,10 @@
 """2학기 - 05-2 실습 과제: AI 면접 답변 코치 만들기 (시작 코드)
 
-05-1에서 만든 .env(OPENAI_API_KEY, LANGSMITH_*)를 그대로 사용합니다.
+05-1에서 만든 .env(OPENAI_API_KEY, LLM_MODEL, LANGSMITH_*)를 그대로 사용합니다.
 TODO 를 채워 ChatPromptTemplate | model | StrOutputParser 체인을 완성하세요.
 """
+import os
+
 from dotenv import load_dotenv
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
@@ -10,8 +12,10 @@ from langchain_openai import ChatOpenAI
 
 load_dotenv()
 
-MODEL_NAME = "사용할-OpenAI-모델-ID"
+# .env의 LLM_MODEL에 적어 둔 모델 ID 읽기
+MODEL_NAME = os.environ["LLM_MODEL"]
 
+# 일부 최신 추론(reasoning) 모델은 temperature를 받지 않아요. 그 오류가 나면 temperature=0 을 지우세요.
 model = ChatOpenAI(
     model=MODEL_NAME,
     temperature=0
