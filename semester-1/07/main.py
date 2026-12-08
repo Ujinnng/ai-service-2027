@@ -30,7 +30,7 @@ class TodoCreate(BaseModel):
 
 
 class TodoOut(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
+    model_config = ConfigDict(from_attributes=True)   # ORM 객체의 속성을 읽어서 응답으로 변환
     id: int
     title: str
     done: bool
@@ -82,7 +82,7 @@ def create_todo(data: TodoCreate, user: User = Depends(get_current_user), db: Se
     todo = Todo(title=data.title, owner_id=user.id)   # 주인은 요청 본문이 아니라 토큰에서!
     db.add(todo)
     db.commit()
-    db.refresh(todo)
+    db.refresh(todo)   # commit 후 DB에서 id 등을 다시 읽어옴 (없으면 응답이 {}로 올 수 있어요)
     return todo
 
 
