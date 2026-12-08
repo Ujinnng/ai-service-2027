@@ -11,5 +11,5 @@ def get_playlist() :
     return
 
 # TODO 3: 새로운 곡(song)을 _playlist 리스트에 추가(append)하세요.
-def add_song:
+def add_song(song: SongRequest):
 
