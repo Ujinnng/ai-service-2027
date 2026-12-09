@@ -1,23 +1,19 @@
-"""요청 로그 미들웨어와 /health 헬스체크.
+"""요청 로그 미들웨어.
 
-app/main.py에서:
-    from app.monitoring import router as health_router, register_request_logging
+/health(DB까지 확인)는 공통 시작 저장소의 app/main.py에 이미 있어요.
+/health를 여기에 다시 만들지 마세요. 같은 주소가 두 개가 되면 먼저 등록된 쪽만 응답해요.
+
+app/main.py에서 (app = FastAPI(...) 아래):
+    from app.monitoring import register_request_logging
     register_request_logging(app)
-    app.include_router(health_router)
 """
 import logging
 import time
 
-from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request
-from sqlalchemy import text
-from sqlalchemy.orm import Session
-
-from app.database import get_db  # 저장소의 get_db 위치에 맞게 바꾸세요
+from fastapi import FastAPI, Request
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logger = logging.getLogger("service")
-
-router = APIRouter()
 
 
 def register_request_logging(app: FastAPI) -> None:
@@ -28,12 +24,3 @@ def register_request_logging(app: FastAPI) -> None:
         elapsed = (time.perf_counter() - start) * 1000
         logger.info("%s %s %s %.0fms", request.method, request.url.path, response.status_code, elapsed)
         return response
-
-
-@router.get("/health")
-def health(db: Session = Depends(get_db)):
-    try:
-        db.execute(text("SELECT 1"))
-        return {"status": "ok", "db": "ok"}
-    except Exception:
-        raise HTTPException(status_code=503, detail={"status": "fail", "db": "fail"})

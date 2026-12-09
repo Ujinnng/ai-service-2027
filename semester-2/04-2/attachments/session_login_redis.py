@@ -1,7 +1,7 @@
 from fastapi import FastAPI, Response, Request, HTTPException
 from pydantic import BaseModel
 import uuid
-import redis_practice
+import redis
 
 app = FastAPI()
 
