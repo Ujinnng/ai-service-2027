@@ -3,7 +3,7 @@ from contextlib import contextmanager
 from sqlalchemy import create_engine, Column, Integer, String
 from sqlalchemy.orm import sessionmaker, declarative_base
 
-engine = create_engine('sqlite:///test.db', connect_args={"check_same_thread": False})
+engine = create_engine('sqlite:///orm.db', connect_args={"check_same_thread": False})
 
 Base = declarative_base()
 

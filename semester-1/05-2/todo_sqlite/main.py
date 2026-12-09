@@ -1,15 +1,18 @@
+from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from typing import List
 import service
 from models import Todo, TodoResponse
 from database import init_db
 
-app = FastAPI(title="Todo List API")
-
 # 서버가 시작될 때 데이터베이스 테이블을 확인하고 생성합니다.
-@app.on_event("startup")
-def startup_event():
-    init_db()
+# (예전의 @app.on_event("startup")은 deprecated라서 lifespan을 써요)
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    init_db()      # yield 앞: 서버가 켜질 때 한 번 실행
+    yield          # yield 뒤: 서버가 꺼질 때 실행 (여기선 할 일 없음)
+
+app = FastAPI(title="Todo List API", lifespan=lifespan)
 
 # [GET] 할 일 전체 조회
 @app.get("/todos", response_model=List[TodoResponse])
