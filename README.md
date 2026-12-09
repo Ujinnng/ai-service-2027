@@ -18,6 +18,7 @@ FastAPI로 AI 서비스를 만드는 1년 과정의 차시별 실습 파일 모�
 | 1학기 - 05-2 | SQLite 연동하기 | 7 | [semester-1/05-2](semester-1/05-2/) |
 | 1학기 - 06 | SQLAlchemy ORM 기초 | 11 | [semester-1/06](semester-1/06/) |
 | 1학기 - 07 | 회원가입·로그인과 '내 할 일만 보기' | 8 | [semester-1/07](semester-1/07/) |
+| 1학기 - 07-2 | 작은 기능 끝까지 만들기: 로그인→저장→다시 불러오기, 그리고 AI 답 검증하기 | 20 | [semester-1/07-2](semester-1/07-2/) |
 | 1학기 - 08-1 | 텍스트 유사도 이해하기 | 11 | [semester-1/08-1](semester-1/08-1/) |
 | 1학기 - 08-2 | 인공지능 분류 방식 이해하기: KNN과 벡터 DB | 9 | [semester-1/08-2](semester-1/08-2/) |
 | 1학기 - 09-1 | 다양한 분류 모델과 FastAPI 통합: LR·RF·Hugging Face | 0 | [semester-1/09-1](semester-1/09-1/) |
@@ -43,6 +44,7 @@ FastAPI로 AI 서비스를 만드는 1년 과정의 차시별 실습 파일 모�
 | 2학기 - 05-2 | LangChain 사용해보기 - 기본편(2) | 1 | [semester-2/05-2](semester-2/05-2/) |
 | 2학기 - 05-3 | LangChain 사용해보기 - 기본편(3) | 1 | [semester-2/05-3](semester-2/05-3/) |
 | 2학기 - 06 | RAG 검색 품질 평가와 틀린 답 찾기 | 2 | [semester-2/06](semester-2/06/) |
+| 2학기 - 06-2 | 에이전트 전에: 작은 기능 끝까지 만들고 AI 답 검증하기 | 12 | [semester-2/06-2](semester-2/06-2/) |
 | 2학기 - 07-1 | Claude와 기존 업무 코드를 읽고, 확인하고, 수정하기 | 0 | [semester-2/07-1](semester-2/07-1/) |
 | 2학기 - 07-2 | 테스트를 믿을 수 있을까: 망가뜨려 보기·Plan Mode·TDD | 1 | [semester-2/07-2](semester-2/07-2/) |
 | 2학기 - 08-1 | 하네스 엔지니어링: CLAUDE.md·권한·Hooks·Skills·MCP | 5 | [semester-2/08-1](semester-2/08-1/) |
