@@ -7,3 +7,7 @@ venv/
 .DS_Store
 chroma_db/
 .pytest_cache/
+# 교사용 자료는 비공개 레포(ai-service-2027-teacher)에 있어요
+solution_teacher/
+semester-2/06-2/solution/
+semester-2/06-2/scripts/

@@ -10,9 +10,6 @@
 | `tests/test_questions.py` | `tests/test_questions.py` | 학생 (1부 시작할 때. 이 파일은 고치지 않아요) |
 | `docs/ai-check-log.md` | `docs/ai-check-log.md` (이미 있으면 그대로 써요) | 학생 |
 | `ai_answers/answer_A.py` ~ `answer_D.py` | 하나씩 `app/routers/questions.py`에 덮어쓰기 | 학생 (2부) |
-| `solution/app/…` | 같은 경로에 덮어쓰기 | 교사용 참고 답안 |
-| `solution/tests/test_questions_delete.py` | `tests/` | 교사용 (2부 다음 기능=삭제의 참고 테스트) |
-| `scripts/check_answers.py` | 복사하지 않음 | 교사용 |
 
 ## 1부 — AI로 작게 만들고 단계마다 확인 (Claude Code, 4단계)
 
@@ -40,14 +37,6 @@ python -m pytest tests/test_questions.py -q      # 처음에는 7 failed 가 정
 1부의 모델(`Question`: `id`, `text`, `owner_id`)이 있는 상태에서 하나씩 `app/routers/questions.py`에 덮어쓰고 테스트를 돌려요.
 끝나면 `git restore app/routers/questions.py`로 내 코드로 돌아와요.
 
-## 교사용 확인
-
-```bash
-python scripts/check_answers.py <service-2027 폴더>
-```
-
-service-2027 원본은 건드리지 않고 임시 폴더에서 참고 답안과 답안 A~D를 차례로 돌려요. (외부 API·키 사용 없음)
-
 노션 수업 페이지: https://app.notion.com/p/43119cb2c53081108598d3fbecbbadeb
 
-> 노션에 첨부된 학생용 zip에는 교사용 답안 폴더가 들어 있지 않아요. 교사용 답안은 이 GitHub 폴더에서만 볼 수 있어요.
+> 교사용 참고 답안은 비공개 레포 `Ujinnng/ai-service-2027-teacher`에 있어요(접근 권한이 있는 사람만 볼 수 있어요). 참고 답안과 답안 A~D 일괄 검사 스크립트(`scripts/check_answers.py`)도 그곳에 있어요.

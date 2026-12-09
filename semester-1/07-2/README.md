@@ -16,7 +16,6 @@
 | `ai_answers/answer_a.py` ~ `answer_d.py` | AI가 만든 것처럼 보이는 `main.py` 답안 4개. 각각 틀린 곳이 하나씩 있어요 |
 | `tests/test_memos_check.py` | 정답 확인용 테스트 8개 (`conftest.py`의 `--app` 옵션으로 검사할 파일을 골라요) |
 | `conftest.py`, `pytest.ini` | 정답 확인용 테스트 설정 |
-| `solution_teacher/` | **교사용 참고 답안.** `main.py`, 학생 테스트 답안 `test_memos.py`, 2부 삭제 기능 테스트 예시 `test_delete.py` |
 
 ## 실행 방법
 
@@ -32,9 +31,8 @@ python -m pytest -q              # 내가 쓴 단계별 테스트
 ```shell
 python -m pytest -q                                   # starter/main.py (내 코드) 검사
 python -m pytest -q --app ai_answers/answer_a.py      # AI 답안 A 검사
-python -m pytest -q --app solution_teacher/main.py    # 교사용 답안 검사 (8 passed)
 ```
 
 노션 수업 페이지: https://app.notion.com/p/43119cb2c53081db9cbbe77d29d9f2b9
 
-> 노션에 첨부된 학생용 zip에는 교사용 답안 폴더가 들어 있지 않아요. 교사용 답안은 이 GitHub 폴더에서만 볼 수 있어요.
+> 교사용 참고 답안은 비공개 레포 `Ujinnng/ai-service-2027-teacher`에 있어요(접근 권한이 있는 사람만 볼 수 있어요).
