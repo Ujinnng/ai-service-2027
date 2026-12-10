@@ -1,7 +1,7 @@
 {
   "permissions": {
     "allow": [
-      "Bash(docker compose run --rm app python -m pytest:*)",
+      "Bash(docker compose run --rm --build app python -m pytest:*)",
       "Bash(git status:*)",
       "Bash(git diff:*)"
     ],

@@ -32,6 +32,10 @@ def index_document(body: IndexRequest, db: Session) -> DocumentData:
     except Exception as exc:
         raise DocumentReadError from exc
 
+    # 2026_syllabus.pdf처럼 띄어쓰기가 특수 문자로 저장된 PDF는 변환 결과에 '�'(U+FFFD)가 생겨요.
+    # 공백으로 되돌려야 BM25가 단어를 나눌 수 있어요.
+    full_text = full_text.replace("\ufffd", " ")
+
     #chunk 분할하기 : 텍스트가 없는 경우 예외 처리
     chunks = chunker.split_text(full_text)
     if not chunks:

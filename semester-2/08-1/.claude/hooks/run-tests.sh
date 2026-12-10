@@ -11,7 +11,8 @@ if [ "$active" = "True" ]; then
 fi
 
 # CLAUDE.md와 같은 테스트 명령. Hook에는 터미널이 없어서 -T만 붙인다.
-output="$(docker compose run --rm -T app python -m pytest -q 2>&1)"
+# --build: app 이미지는 빌드할 때 소스를 복사(COPY . .)하므로, 다시 빌드해야 Claude가 방금 고친 코드를 테스트한다.
+output="$(docker compose run --rm --build -T app python -m pytest -q 2>&1)"
 if [ $? -ne 0 ]; then
     printf '%s\n' "$output" >&2
     exit 2

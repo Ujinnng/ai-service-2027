@@ -2,7 +2,7 @@
 
 ## 실행 방법
 - 서버: docker compose up --build
-- 테스트: docker compose run --rm app python -m pytest -q
+- 테스트: docker compose run --rm --build app python -m pytest -q
 
 ## 규칙
 - 수정 전에 바꿀 파일과 이유를 먼저 알려줄 것

@@ -1,6 +1,17 @@
+import re
+
 import numpy as np
 from rank_bm25 import BM25Okapi
 from rag import vector_store
+
+
+# 한국어는 조사가 붙어 '현장체험학습은' != '현장체험학습'이 되고, 표 안의 '|체육대회|'도 split()으로는 안 나뉘어요.
+# 한글·영어·숫자 덩어리를 찾아 두 글자씩(bigram) 잘라 비교해요. 예: '체육대회' -> ['체육', '육대', '대회']
+def tokenize(text: str) -> list[str]:
+    tokens = []
+    for word in re.findall(r"[가-힣A-Za-z0-9]+", text):
+        tokens += [word[i:i + 2] for i in range(len(word) - 1)] or [word]
+    return tokens
 
 
 def search(doc_id: str, query: str, n_results: int = 3, alpha: float = 0.5) -> list[str]:
@@ -12,9 +23,9 @@ def search(doc_id: str, query: str, n_results: int = 3, alpha: float = 0.5) -> l
         return []
 
     #BM25 검색
-    tokenized_corpus = [chunk.split() for chunk in chunks]
+    tokenized_corpus = [tokenize(chunk) for chunk in chunks]
     bm25 = BM25Okapi(tokenized_corpus)
-    bm25_scores = bm25.get_scores(query.split())
+    bm25_scores = bm25.get_scores(tokenize(query))
 
     #점수 정규화
     bm25_scores_norm = bm25_scores / (bm25_scores.max() + 1e-9)

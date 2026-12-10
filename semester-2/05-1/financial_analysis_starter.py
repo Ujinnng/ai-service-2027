@@ -79,7 +79,7 @@ image_answer = ""
 # ── 03. PDF를 Markdown으로 변환하여 분석하세요 ────────────────────────
 PDF_PATH = Path("documents/financial_report.pdf")
 
-# TODO 1: PDF의 지정된 페이지를 Markdown으로 변환하세요.
+# TODO 1: PDF 1쪽(hw01.png와 같은 요약 페이지)을 Markdown으로 변환하세요.
 # 변환 결과에 PDF 페이지 정보를 포함하세요.
 financial_markdown = ""
 

@@ -1,11 +1,12 @@
 import tiktoken
 
 
-def split_text(full_text: str, chunk_size: int = 1000, overlap: int = 200) -> list[str]:
+def split_text(full_text: str, chunk_size: int = 150, overlap: int = 30) -> list[str]:
     #문자열 -> 숫자로 변환하기 위한 encoder 가져오기
     #tiktoken.list_encoding_names()
 
-    encoder = tiktoken.encoding_for_model("gpt-4")
+    # 03-2 노트북과 같은 인코더. 150토큰은 임베딩 모델(ko-sroberta)이 읽는 최대 길이 128토큰 근처예요.
+    encoder = tiktoken.encoding_for_model("gpt-5")
 
     #문자열 -> 숫자로 변환
     total_encoding = encoder.encode(full_text)
