@@ -23,5 +23,5 @@ def read_playlist():
 # TODO 6: POST 메서드와 의존성 주입을 사용하고, 주소는 "/playlist"로 설정하세요.
 @app.???(???)
 def create_song(song: SongRequest):
-    # TODO 8: data.py의 추가 함수를 호출하여 song을 저장하세요.
+    # TODO 7: data.py의 추가 함수를 호출하여 song을 저장하세요.
 
